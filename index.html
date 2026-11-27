@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ben jij thuisverpleegkundige?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, direct, jong — een collega die je aanspreekt, geen examen
+   IDEA: een voordeur waar je aanbelt; elke vraag is een stap dichter bij binnen
+   PICTURE: huisje met open deur en warm licht, groeit mee met je voortgang
+   COLOUR and TYPE: Altrio navy veld, oranje accent, warm wit; Figtree
+   LAYOUT: één kolom, mobiel eerst, grote tikvlakken */
+:root{color-scheme:light dark;--bg:light-dark(#f7f3ee,#141c2c);--card:light-dark(#ffffff,#1e2940);--ink:light-dark(#22304d,#eef1f7);--soft:light-dark(#5b6782,#a9b3c8);--navy:#2a3b5c;--orange:#e8833a;--line:light-dark(#e6e0d8,#2e3b57)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff;padding:18px max(5vw,16px) 0}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;opacity:.9;flex-wrap:wrap}
+.brand b{font-weight:800;font-size:16px;opacity:1}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:20px;align-items:end;max-width:860px;margin:0 auto;padding-top:22px}
+.hero h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance;font-weight:800}
+.hero p{margin:0 0 26px;color:#d9deea;max-width:46ch}
+svg.house{width:100%;height:auto;display:block}
+main{max-width:860px;margin:0 auto;padding:28px max(5vw,16px) 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px);box-shadow:0 10px 30px -18px rgba(20,30,50,.35)}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .35s ease}
+.step{font-size:14px;color:var(--soft);margin:0 0 6px}
+h2{font-size:clamp(22px,4vw,28px);line-height:1.2;margin:0 0 18px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:14px;padding:14px 16px;min-height:52px;cursor:pointer}
+.opt:hover{border-color:var(--orange)}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 17px Figtree,sans-serif;border-radius:14px;padding:14px 22px;min-height:52px;border:0;cursor:pointer;text-decoration:none}
+.go{background:var(--orange);color:#1b1206}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.score{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
+.score b{font-size:clamp(44px,9vw,64px);line-height:1;color:var(--orange);font-weight:800}
+.score span{color:var(--soft)}
+.meter{height:12px;background:var(--line);border-radius:12px;overflow:hidden;margin:8px 0 20px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#f0a25f,var(--orange))}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:22px 0}
+.links a{display:block;border:2px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}
+.links a strong{display:block;color:var(--orange)}
+form{display:grid;gap:12px;margin-top:8px}
+label{font-size:15px;font-weight:600}
+input[type=text],input[type=tel]{width:100%;font:16px Figtree,sans-serif;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}
+.check input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--orange)}
+.note{font-size:14px;color:var(--soft);margin:10px 0 0}
+.mail{font-weight:600;color:var(--orange);overflow-wrap:anywhere}
+.hide{display:none}
+.btn:disabled{opacity:.6;cursor:wait}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero svg{max-width:180px}.hero p{margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>Altrio thuisverpleging</b><span>Samen sterk in zorg</span></div>
+  <div class="hero">
+    <div>
+      <h1>Ben jij een thuisverpleeg&shy;kundige?</h1>
+      <p>7 korte vragen, 1 minuut. Ontdek of thuisverpleging bij jou past.</p>
+    </div>
+    <svg class="house" viewBox="0 0 220 170" aria-hidden="true">
+      <path d="M20 168 L20 78 L110 14 L200 78 L200 168 Z" fill="#3a4d74"/>
+      <path d="M110 14 L200 78 L200 168 L110 168 Z" fill="#33456a"/>
+      <path d="M8 84 L110 8 L212 84" fill="none" stroke="#e8833a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="40" y="96" width="34" height="30" rx="4" fill="#f6c98f"/>
+      <rect x="146" y="96" width="34" height="30" rx="4" fill="#f6c98f" opacity=".8"/>
+      <rect x="88" y="104" width="44" height="64" rx="5" fill="#f6c98f"/>
+      <path id="door" d="M88 104 L114 110 L114 170 L88 168 Z" fill="#e8833a" style="transition:transform .5s ease;transform-origin:88px 136px"/>
+      <circle cx="109" cy="140" r="2.6" fill="#2a3b5c"/>
+      <path d="M110 88 c-6-9-20-4-14 6 l14 12 l14-12 c6-10-8-15-14-6z" fill="#e8833a"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section id="intro" class="card">
+    <h2>Geen examen. Gewoon eerlijk antwoorden.</h2>
+    <p>Er zijn geen foute antwoorden. Elke vraag gaat over hoe jij graag werkt. Op het einde zie je je resultaat, en kan je meteen meer info krijgen.</p>
+    <div class="row"><button class="btn go" id="start">Start de test</button></div>
+  </section>
+
+  <section id="quiz" class="card hide" aria-live="polite">
+    <div class="bar"><i id="prog"></i></div>
+    <p class="step" id="step"></p>
+    <h2 id="q"></h2>
+    <div class="opts" id="opts"></div>
+    <div class="row"><button class="btn ghost hide" id="back">Vorige</button></div>
+  </section>
+
+  <section id="result" class="card hide">
+    <p class="step">Jouw resultaat</p>
+    <div class="score"><b id="pct"></b><span>match met thuisverpleging</span></div>
+    <div class="meter"><i id="meter"></i></div>
+    <h2 id="rtitle"></h2>
+    <p id="rtext"></p>
+
+    <div class="links">
+      <a href="https://altrio.be/studenten/" target="_blank" rel="noopener"><strong>Info voor studenten</strong>altrio.be/studenten</a>
+      <a href="https://altrio.be/vacatures" target="_blank" rel="noopener"><strong>Bekijk de vacatures</strong>altrio.be/vacatures</a>
+    </div>
+
+    <h2>Wil je dat we je contacteren?</h2>
+    <form id="lead" novalidate>
+      <label>Naam<input type="text" id="naam" autocomplete="name" required></label>
+      <label>Gsm of e-mail<input type="text" id="contact" autocomplete="email" required></label>
+      <label>School en regio<input type="text" id="school" placeholder="bv. Thomas More Mechelen, regio Bornem"></label>
+      <label class="check"><input type="checkbox" id="ok"> Ik geef toestemming dat Altrio thuisverpleging mij contacteert over werken in de thuisverpleging. Mijn gegevens worden voor niets anders gebruikt.</label>
+      <p class="note hide" id="err">Vul je naam en gsm of e-mail in, en vink de toestemming aan.</p>
+      <div class="row"><button class="btn go" type="submit" id="send">Verstuur</button><button class="btn ghost" type="button" id="again">Opnieuw</button></div>
+    </form>
+    <div class="hide" id="sent"><h2>Bedankt, je bent verstuurd!</h2><p>We nemen snel contact met je op. Bekijk intussen gerust de vacatures of de info voor studenten hierboven.</p></div>
+    <p class="note hide" id="fail">Versturen lukte niet. Mail ons gerust rechtstreeks: <span class="mail">tom.vanranst@altrio.be</span></p>
+    <p class="note">Vragen? Mail naar <span class="mail">tom.vanranst@altrio.be</span>.</p>
+  </section>
+</main>
+
+<script>
+{
+const Q=[
+ {q:"Je patiënt ziet er vandaag anders uit dan gisteren. Wat doe je?",a:[["Ik observeer, meet parameters en bel de huisarts met een duidelijk verhaal",3],["Ik bel eerst een collega om even af te toetsen",2],["Ik noteer het en kijk morgen opnieuw",1]]},
+ {q:"Wat geeft jou het meeste voldoening?",a:[["Iemand maandenlang volgen en zien opknappen",3],["Een technische handeling die perfect lukt",2],["Een drukke dienst met veel actie",1]]},
+ {q:"Je zit alleen in de auto tussen twee patiënten. Hoe voelt dat?",a:[["Heerlijk: mijn eigen ritme, even ademen",3],["Prima, zolang ik iemand kan bellen",2],["Ik heb liever altijd collega's rond mij",0]]},
+ {q:"Een mevrouw vraagt of je nog een koffie blijft drinken.",a:[["Even, graag. Dat is ook zorg",3],["Ik leg vriendelijk uit dat ik verder moet",2],["Daar heb ik echt geen tijd voor",0]]},
+ {q:"Infuus, PICC-lijn, complexe wondzorg thuis. Jouw reactie?",a:[["Kom maar op",3],["Spannend, maar ik wil het leren",2],["Liever niet",0]]},
+ {q:"Hoe ziet jouw ideale werkdag eruit?",a:[["Vroege ronde en de namiddag vrij",3],["Het maakt me niet zoveel uit",2],["Vaste uren van negen tot vijf",1]]},
+ {q:"Hoe sta je tegenover autorijden?",a:[["Ik rij graag, ook in de vroege ochtend",3],["Ik heb mijn rijbewijs, dat lukt wel",2],["Mijn rijbewijs komt eraan",1]]}
+];
+const MAX=Q.length*3;
+const R=[
+ [17,"Geboren thuisverpleegkundige","Je wil zelf beslissen, je bouwt graag een band op en technische zorg schrikt je niet af. Thuisverpleging past bij jou als gegoten. Tijd om eens mee te rijden."],
+ [11,"Sterke kandidaat","Je hebt veel in huis voor thuisverpleging. Wat je nog niet kent, leer je snel, met een team achter je. Een dagje meerijden zegt je meer dan elke test."],
+ [0,"Nog twijfels? Kom kijken","Thuisverpleging is anders dan je denkt. Je staat er nooit alleen voor en je groeit snel. Rij eens een ochtend mee en beslis dan."]
+];
+let i=0,ans=[];
+const $=id=>document.getElementById(id);
+const door=$("door");
+function show(id){for(const s of ["intro","quiz","result"])$(s).classList.toggle("hide",s!==id)}
+function render(){
+  $("step").textContent="Vraag "+(i+1)+" van "+Q.length;
+  $("prog").style.width=(i/Q.length*100)+"%";
+  $("q").textContent=Q[i].q;
+  $("opts").innerHTML=Q[i].a.map((o,k)=>'<button class="opt" data-k="'+k+'">'+o[0]+'</button>').join("");
+  $("back").classList.toggle("hide",i===0);
+  door.style.transform="perspective(200px) rotateY("+(-i/Q.length*70)+"deg)";
+  const f=$("opts").querySelector(".opt");if(f)f.focus({preventScroll:true});
+}
+function finish(){
+  const pts=ans.reduce((s,k,n)=>s+Q[n].a[k][1],0);
+  const pct=Math.round(pts/MAX*100);
+  const r=R.find(x=>pts>=x[0]);
+  $("pct").textContent=pct+"%";
+  $("meter").style.width=pct+"%";
+  $("rtitle").textContent=r[1];
+  $("rtext").textContent=r[2];
+  door.style.transform="perspective(200px) rotateY(-75deg)";
+  window.__res={pts,pct,title:r[1]};
+  show("result");
+  $("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("start").addEventListener("click",()=>{i=0;ans=[];show("quiz");render()});
+$("opts").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b)return;
+  ans[i]=+b.dataset.k;
+  if(i<Q.length-1){i++;render()}else{$("prog").style.width="100%";finish()}
+});
+$("back").addEventListener("click",()=>{if(i>0){i--;render()}});
+$("again").addEventListener("click",()=>{i=0;ans=[];$("sent").classList.add("hide");$("lead").classList.remove("hide");show("quiz");render()});
+$("lead").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const naam=$("naam").value.trim(),contact=$("contact").value.trim(),school=$("school").value.trim();
+  if(!naam||!contact||!$("ok").checked){$("err").classList.remove("hide");return}
+  $("err").classList.add("hide");
+  const r=window.__res||{};
+  const btn=$("send");btn.disabled=true;btn.textContent="Bezig met versturen…";
+  const data={_subject:"Interesse thuisverpleging – "+naam,_template:"table",_captcha:"false",Naam:naam,Contact:contact,"School en regio":school||"-",Resultaat:r.pct+"% ("+r.title+")",Toestemming:"Ja"};
+  Q.forEach((q,n)=>{data["Vraag "+(n+1)]=q.q+" → "+q.a[ans[n]][0]});
+  try{
+    const res=await fetch("https://formsubmit.co/ajax/tom.vanranst@altrio.be",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+    const j=await res.json().catch(()=>({}));
+    if(!res.ok||j.success==="false"||j.success===false)throw new Error("fail");
+    $("lead").classList.add("hide");$("sent").classList.remove("hide");
+  }catch(err){
+    btn.disabled=false;btn.textContent="Verstuur";
+    $("fail").classList.remove("hide");
+  }
+});
+}
+</script>
+</body>
+</html>

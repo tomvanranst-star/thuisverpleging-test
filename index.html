@@ -183,7 +183,7 @@ $("lead").addEventListener("submit",async e=>{
   const data={_subject:"Interesse thuisverpleging – "+naam,_template:"table",_captcha:"false",Naam:naam,Contact:contact,"School en regio":school||"-",Resultaat:r.pct+"% ("+r.title+")",Toestemming:"Ja"};
   Q.forEach((q,n)=>{data["Vraag "+(n+1)]=q.q+" → "+q.a[ans[n]][0]});
   try{
-    const res=await fetch("https://formsubmit.co/ajax/tomvanranst@hotmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+    const res=await fetch("https://formsubmit.co/ajax/0b8ace0e1a3d15c19b28ed969041",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
     const j=await res.json().catch(()=>({}));
     if(!res.ok||j.success==="false"||j.success===false)throw new Error("fail");
     $("lead").classList.add("hide");$("sent").classList.remove("hide");
